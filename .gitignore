@@ -1,3 +1,7 @@
+# ── Componentes locales (no se suben al despliegue) ────────────
+frontend-admin/
+chatbot/
+
 # ── Dependencias ──────────────────────────────────────────────
 node_modules/
 
