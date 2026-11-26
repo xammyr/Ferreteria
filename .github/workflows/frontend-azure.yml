@@ -1,0 +1,31 @@
+name: Frontend a Azure
+
+on:
+  push:
+    branches: [main]
+    paths: ['frontend-web/**']
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+
+      - name: Instalar dependencias y compilar
+        working-directory: frontend-web
+        env:
+          VITE_API_URL: https://ferreteria-nasca-api.azurewebsites.net/api
+        run: |
+          npm ci
+          npm run build
+
+      - uses: azure/webapps-deploy@v3
+        with:
+          app-name: ferreteria-nasca-web
+          publish-profile: ${{ secrets.AZURE_WEBAPP_FRONTEND_PUBLISH_PROFILE }}
+          package: frontend-web

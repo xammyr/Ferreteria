@@ -10,6 +10,7 @@ node_modules/
 .env.local
 .env.production
 azure_publish_profile.xml
+frontend_publish_profile.xml
 
 # ── Sesión del chatbot WhatsApp ───────────────────────────────
 .wwebjs_auth/
